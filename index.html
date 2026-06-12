@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E5C50">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Achensee">
+  <title>Reiseführer Achensee</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Hero -->
+  <header class="app-header">
+    <div class="header-hero">
+      <img
+        src="https://images.unsplash.com/photo-1602618804558-09a6fa80f8be?auto=format&fit=crop&w=1200&q=75"
+        alt="Achensee Panorama"
+        class="header-hero-img"
+        onerror="this.style.display='none'">
+      <div class="header-overlay">
+        <div class="header-badge">Tirol · Österreich</div>
+        <h1 class="header-title">Achensee</h1>
+        <p class="header-sub">Reiseführer &amp; Routenplaner</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-main">
+
+    <!-- ORTE View -->
+    <div class="view active" id="orte-view">
+      <div class="filter-bar" id="filter-bar"></div>
+      <div class="destinations-grid" id="destinations-grid"></div>
+    </div>
+
+    <!-- ROUTE View -->
+    <div class="view" id="route-view">
+      <div id="route-content" class="route-content"></div>
+    </div>
+
+    <!-- INFO View -->
+    <div class="view" id="info-view">
+      <div id="info-content" class="info-content"></div>
+    </div>
+
+    <!-- WETTER View -->
+    <div class="view" id="wetter-view">
+      <div id="wetter-content" class="wetter-content"></div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="orte">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 10-16 0c0 3 2.7 6.9 8 11.7z"/>
+      </svg>
+      <span>Orte</span>
+    </button>
+    <button class="nav-btn" data-view="route">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+      <span>Anreise</span>
+    </button>
+    <button class="nav-btn" data-view="wetter">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+      </svg>
+      <span>Wetter</span>
+    </button>
+    <button class="nav-btn" data-view="info">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span>Info</span>
+    </button>
+  </nav>
+
+  <!-- Detail Modal -->
+  <div id="dest-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-sheet" id="modal-sheet">
+      <button class="modal-close-btn" id="modal-close" aria-label="Schließen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PWA Install Banner -->
+  <div class="install-banner hidden" id="install-banner">
+    <span>Als App installieren?</span>
+    <button id="btn-install" class="install-btn">Installieren</button>
+    <button id="btn-install-dismiss" class="install-dismiss" aria-label="Schließen">✕</button>
+  </div>
+
+  <script src="data/destinations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
