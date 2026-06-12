@@ -1,11 +1,12 @@
 const CACHE = 'achensee-v1';
+const BASE = self.registration.scope;
 const STATIC = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/manifest.json',
-  '/data/destinations.js'
+  BASE,
+  BASE + 'index.html',
+  BASE + 'styles.css',
+  BASE + 'app.js',
+  BASE + 'manifest.json',
+  BASE + 'data/destinations.js'
 ];
 
 self.addEventListener('install', e => {
